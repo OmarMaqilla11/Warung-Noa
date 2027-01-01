@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#247A70">
+    <title>Admin - Warung Noa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            border: 1px solid #E2ECE9;
+            margin-bottom: 22px;
+        }
+
+        .admin-header h1 {
+            color: #247A70;
+            font-size: 23px;
+        }
+
+        .admin-header p {
+            color: #78908B;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .admin-back {
+            color: #247A70;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .admin-card {
+            background: white;
+            border: 1px solid #E2ECE9;
+            border-radius: 16px;
+            padding: 23px;
+            margin-bottom: 22px;
+        }
+
+        .admin-card h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+            color: #25413D;
+        }
+
+        .admin-input-group {
+            margin-bottom: 15px;
+        }
+
+        .admin-input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .admin-input-group input,
+        .admin-input-group select,
+        .admin-input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DCE9E5;
+            border-radius: 9px;
+            outline: none;
+            background: #FAFCFB;
+            color: #25413D;
+        }
+
+        .admin-input-group input:focus,
+        .admin-input-group select:focus,
+        .admin-input-group textarea:focus {
+            border-color: #247A70;
+        }
+
+        .admin-input-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .admin-button {
+            padding: 12px 19px;
+            border: none;
+            border-radius: 9px;
+            background: #247A70;
+            color: white;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .admin-button:hover {
+            background: #185D55;
+        }
+
+        .admin-button.secondary {
+            background: #E6F4EF;
+            color: #247A70;
+        }
+
+        .admin-button.danger {
+            background: #FCE8E7;
+            color: #C34440;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .admin-message {
+            font-size: 13px;
+            margin-top: 13px;
+            color: #247A70;
+            line-height: 1.5;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #E2ECE9;
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .stat-card span {
+            display: block;
+            color: #78908B;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card strong {
+            color: #247A70;
+            font-size: 27px;
+        }
+
+        .stat-card.warning strong {
+            color: #D18A2E;
+        }
+
+        .stat-card.danger strong {
+            color: #D9534F;
+        }
+
+        .admin-filter {
+            display: grid;
+            grid-template-columns: 1fr 190px;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .admin-filter input,
+        .admin-filter select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #DCE9E5;
+            border-radius: 9px;
+            outline: none;
+            background: white;
+        }
+
+        .admin-product-list {
+            display: grid;
+            gap: 13px;
+        }
+
+        .product-admin-item {
+            display: grid;
+            grid-template-columns: 85px minmax(0, 1fr) auto;
+            gap: 15px;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #E2ECE9;
+            border-radius: 12px;
+            background: #FFFFFF;
+        }
+
+        .admin-product-image {
+            width: 85px;
+            height: 85px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #E6F4EF;
+        }
+
+        .admin-product-info h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .admin-product-info p {
+            color: #78908B;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .admin-product-price {
+            color: #247A70 !important;
+            font-weight: bold;
+        }
+
+        .admin-product-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .stock-control {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 8px;
+            justify-content: flex-end;
+        }
+
+        .stock-control button {
+            width: 29px;
+            height: 29px;
+            border: 1px solid #DCE9E5;
+            background: #E6F4EF;
+            color: #247A70;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .stock-control strong {
+            min-width: 25px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .admin-status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #E6F4EF;
+            color: #247A70;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .admin-status.off {
+            background: #FCE8E7;
+            color: #C34440;
+        }
+
+        .admin-empty {
+            text-align: center;
+            color: #78908B;
+            padding: 30px 10px;
+            font-size: 13px;
+        }
+
+        .login-card {
+            max-width: 430px;
+            margin: 70px auto;
+        }
+
+        .login-card .admin-button {
+            width: 100%;
+        }
+
+        @media (max-width: 750px) {
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-admin-item {
+                grid-template-columns: 70px minmax(0, 1fr);
+            }
+
+            .admin-product-image {
+                width: 70px;
+                height: 70px;
+            }
+
+            .admin-product-actions {
+                grid-column: 1 / -1;
+                justify-content: flex-start;
+                border-top: 1px solid #E2ECE9;
+                padding-top: 12px;
+            }
+
+            .stock-control {
+                justify-content: flex-start;
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-container {
+                padding: 0 12px;
+            }
+
+            .admin-card {
+                padding: 16px;
+            }
+
+            .admin-header {
+                padding: 16px;
+            }
+
+            .admin-header h1 {
+                font-size: 19px;
+            }
+
+            .admin-form-grid,
+            .admin-filter {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-card strong {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-container">
+
+        <!-- HEADER -->
+        <header class="admin-header">
+            <div>
+                <h1>Warung Noa</h1>
+                <p>Dashboard Pengelolaan Toko</p>
+            </div>
+
+            <a href="index.html" class="admin-back">
+                ← Halaman Toko
+            </a>
+        </header>
+
+
+        <!-- LOGIN -->
+        <section id="loginSection" class="admin-card login-card">
+
+            <h2>Login Admin</h2>
+
+            <form id="loginForm">
+
+                <div class="admin-input-group">
+                    <label for="adminEmail">Email</label>
+
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        placeholder="Masukkan email admin"
+                        required>
+                </div>
+
+                <div class="admin-input-group">
+                    <label for="adminPassword">Password</label>
+
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        placeholder="Masukkan password"
+                        required>
+                </div>
+
+                <button type="submit" class="admin-button">
+                    Masuk Dashboard
+                </button>
+
+                <p id="loginMessage" class="admin-message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+        <section id="adminPanel" hidden>
+
+            <div class="admin-card">
+                <div class="admin-header" style="padding:0; border:none; margin:0;">
+                    <div>
+                        <h2 style="margin-bottom:5px;">Dashboard Admin</h2>
+                        <p>Kelola produk dan stok Warung Noa.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="logoutButton"
+                        class="admin-button danger">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+
+
+            <!-- STATISTIK -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <span>Total Produk</span>
+                    <strong id="totalProducts">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Produk Aktif</span>
+                    <strong id="activeProducts">0</strong>
+                </div>
+
+                <div class="stat-card warning">
+                    <span>Stok Menipis</span>
+                    <strong id="lowStockProducts">0</strong>
+                </div>
+
+                <div class="stat-card danger">
+                    <span>Stok Habis</span>
+                    <strong id="outOfStockProducts">0</strong>
+                </div>
+
+            </section>
+
+
+            <!-- FORM PRODUK -->
+            <section class="admin-card">
+
+                <h2 id="formTitle">Tambah Produk Baru</h2>
+
+                <form id="productForm">
+
+                    <input type="hidden" id="productId">
+
+                    <div class="admin-form-grid">
+
+                        <div class="admin-input-group">
+                            <label for="productName">Nama Produk</label>
+
+                            <input
+                                type="text"
+                                id="productName"
+                                placeholder="Contoh: Beras 5 Kg"
+                                required>
+                        </div>
+
+                        <div class="admin-input-group">
+                            <label for="productPrice">Harga (Rp)</label>
+
+                            <input
+                                type="number"
+                                id="productPrice"
+                                min="0"
+                                step="1"
+                                placeholder="Contoh: 65000"
+                                required>
+                        </div>
+
+                        <div class="admin-input-group">
+                            <label for="productCategory">Kategori</label>
+
+                            <select id="productCategory" required>
+                                <option value="">Pilih kategori</option>
+                                <option value="Sembako">Sembako</option>
+                                <option value="Makanan">Makanan</option>
+                                <option value="Minuman">Minuman</option>
+                                <option value="Perawatan">Perawatan</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-input-group">
+                            <label for="productStock">Stok</label>
+
+                            <input
+                                type="number"
+                                id="productStock"
+                                min="0"
+                                step="1"
+                                placeholder="Jumlah stok"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-input-group">
+                        <label for="productDescription">Deskripsi Produk</label>
+
+                        <textarea
+                            id="productDescription"
+                            placeholder="Tulis deskripsi produk..."></textarea>
+                    </div>
+
+                    <div class="admin-input-group">
+                        <label for="productImage">Foto Produk</label>
+
+                        <input
+                            type="file"
+                            id="productImage"
+                            accept="image/jpeg,image/png,image/webp,image/gif">
+                    </div>
+
+                    <div class="admin-actions">
+
+                        <button type="submit" class="admin-button">
+                            Simpan Produk
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelEdit"
+                            class="admin-button secondary"
+                            hidden>
+                            Batal Edit
+                        </button>
+
+                    </div>
+
+                    <p id="productMessage" class="admin-message"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- DAFTAR PRODUK -->
+            <section class="admin-card">
+
+                <h2>Daftar Produk</h2>
+
+                <div class="admin-filter">
+
+                    <input
+                        type="search"
+                        id="adminSearch"
+                        placeholder="Cari nama produk...">
+
+                    <select id="adminCategoryFilter">
+                        <option value="Semua">Semua Kategori</option>
+                        <option value="Sembako">Sembako</option>
+                        <option value="Makanan">Makanan</option>
+                        <option value="Minuman">Minuman</option>
+                        <option value="Perawatan">Perawatan</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+
+                </div>
+
+                <div class="admin-filter">
+                    <select id="adminStatusFilter">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Aktif">Aktif</option>
+                        <option value="Tidak aktif">Tidak aktif</option>
+                        <option value="Stok habis">Stok habis</option>
+                        <option value="Stok menipis">Stok menipis</option>
+                    </select>
+                </div>
+
+                <div id="productList" class="admin-product-list">
+                    <p class="admin-empty">Memuat produk...</p>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>
