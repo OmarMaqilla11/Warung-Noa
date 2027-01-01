@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#247A70">
+    <title>Warung Noa - Belanja Kebutuhan Harian</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="#" class="brand" data-page="beranda">
+            <div class="brand-logo">W</div>
+            <div>
+                <h1>Warung Noa</h1>
+                <p>Kebutuhan harianmu</p>
+            </div>
+        </a>
+
+        <a href="admin.html" class="admin-link">
+            <span>Admin</span>
+            <span>↗</span>
+        </a>
+    </header>
+
+    <main class="app-container">
+
+        <!-- HALAMAN BERANDA -->
+        <section id="beranda" class="app-page active-page">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-label">SELAMAT DATANG DI WARUNG NOA</span>
+                    <h2>Belanja Kebutuhan Harian Jadi Lebih Mudah!</h2>
+                    <p>
+                        Temukan berbagai kebutuhan sehari-hari
+                        dengan harga bersahabat.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        data-page="produk">
+                        Belanja Sekarang →
+                    </button>
+                </div>
+            </div>
+
+            <section class="benefits">
+                <div class="benefit-item">
+                    <span class="benefit-icon">🛒</span>
+                    <div>
+                        <h3>Praktis</h3>
+                        <p>Belanja dari rumah</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <span class="benefit-icon">💰</span>
+                    <div>
+                        <h3>Hemat</h3>
+                        <p>Harga bersahabat</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item">
+                    <span class="benefit-icon">💬</span>
+                    <div>
+                        <h3>Mudah</h3>
+                        <p>Pesan via WhatsApp</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="home-product-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">PILIHAN UNTUKMU</span>
+                        <h2>Rekomendasi Produk</h2>
+                        <p>Produk pilihan dari Warung Noa.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="text-button"
+                        data-page="produk">
+                        Lihat semua →
+                    </button>
+                </div>
+
+                <div id="homeRecommendations" class="product-grid"></div>
+            </section>
+
+            <section class="home-product-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">LEBIH HEMAT</span>
+                        <h2>Produk Harga Terjangkau</h2>
+                        <p>Belanja hemat untuk kebutuhan harian.</p>
+                    </div>
+                </div>
+
+                <div id="homeCheapProducts" class="product-grid"></div>
+            </section>
+
+        </section>
+
+
+        <!-- HALAMAN PRODUK -->
+        <section id="produk" class="app-page">
+
+            <div class="page-heading">
+                <span class="section-eyebrow">KATALOG WARUNG NOA</span>
+                <h2>Semua Produk</h2>
+                <p>Temukan kebutuhan harian yang kamu cari.</p>
+            </div>
+
+            <div class="product-toolbar">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Cari nama produk..."
+                    autocomplete="off">
+
+                <div id="categoryList" class="category-list">
+                    <button type="button" class="category-button active"
+                        data-category="Semua">Semua</button>
+
+                    <button type="button" class="category-button"
+                        data-category="Sembako">Sembako</button>
+
+                    <button type="button" class="category-button"
+                        data-category="Makanan">Makanan</button>
+
+                    <button type="button" class="category-button"
+                        data-category="Minuman">Minuman</button>
+
+                    <button type="button" class="category-button"
+                        data-category="Perawatan">Perawatan</button>
+
+                    <button type="button" class="category-button"
+                        data-category="Lainnya">Lainnya</button>
+                </div>
+            </div>
+
+            <div id="productList" class="product-grid"></div>
+
+            <div id="emptyProducts" class="empty-state hidden">
+                <span>🔎</span>
+                <h3>Produk tidak ditemukan</h3>
+                <p>Coba kata kunci atau kategori lainnya.</p>
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN KERANJANG -->
+        <section id="keranjang" class="app-page">
+
+            <div class="page-heading">
+                <span class="section-eyebrow">PESANANMU</span>
+                <h2>Keranjang Belanja</h2>
+                <p>Periksa kembali produk sebelum checkout.</p>
+            </div>
+
+            <div class="cart-layout">
+
+                <div class="cart-card">
+                    <div class="cart-card-heading">
+                        <h3>Daftar Belanja</h3>
+                        <span id="cartCountText">0 produk</span>
+                    </div>
+
+                    <div id="cartItems" class="cart-items"></div>
+                </div>
+
+                <div class="cart-summary">
+                    <h3>Ringkasan Belanja</h3>
+
+                    <div class="summary-row">
+                        <span>Total belanja</span>
+                        <strong id="cartTotal">Rp0</strong>
+                    </div>
+
+                    <p class="checkout-note">
+                        Pesanan akan dilanjutkan melalui WhatsApp.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="checkoutButton"
+                        class="checkout-button"
+                        disabled>
+                        Checkout via WhatsApp
+                    </button>
+
+                    <button
+                        type="button"
+                        class="continue-shopping"
+                        data-page="produk">
+                        ← Lanjut Belanja
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HALAMAN KONTAK -->
+        <section id="kontak" class="app-page">
+
+            <div class="page-heading">
+                <span class="section-eyebrow">HUBUNGI KAMI</span>
+                <h2>Kontak Warung Noa</h2>
+                <p>Ada pertanyaan atau ingin melakukan pemesanan?</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">💬</div>
+
+                <h3>Pesan melalui WhatsApp</h3>
+
+                <p>
+                    Hubungi kami untuk bertanya mengenai produk,
+                    stok, atau pesanan.
+                </p>
+
+                <a
+                    href="https://wa.me/6281310020266"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="contact-button">
+                    Hubungi WhatsApp
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- NAVIGASI BAWAH -->
+    <nav class="bottom-navigation">
+
+        <button type="button" class="nav-item active"
+            data-page="beranda">
+            <span class="nav-icon">⌂</span>
+            <span>Beranda</span>
+        </button>
+
+        <button type="button" class="nav-item"
+            data-page="produk">
+            <span class="nav-icon">▦</span>
+            <span>Produk</span>
+        </button>
+
+        <button type="button" class="nav-item"
+            data-page="keranjang">
+            <span class="nav-icon">🛒</span>
+            <span>Keranjang</span>
+            <span id="cartCount" class="cart-count">0</span>
+        </button>
+
+        <button type="button" class="nav-item"
+            data-page="kontak">
+            <span class="nav-icon">☏</span>
+            <span>Kontak</span>
+        </button>
+
+    </nav>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
