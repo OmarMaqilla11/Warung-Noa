@@ -1,4 +1,5 @@
 
+
 /* =========================================
    WARUNG NOA - CUSTOMER JAVASCRIPT
 ========================================= */
@@ -508,34 +509,121 @@ function hitungTotal() {
 }
 
 
-/* 19. CHECKOUT WHATSAPP */
 
-checkoutButton.addEventListener("click", function() {
+/* 19. CHECKOUT WHATSAPP - STOK OTOMATIS */
+
+let sedangCheckout = false;
+
+checkoutButton.addEventListener("click", async function() {
     if (keranjang.length === 0) {
         alert("Keranjang masih kosong.");
         return;
     }
 
-    let pesan = "Halo Warung Noa, saya ingin memesan:%0A%0A";
+    if (sedangCheckout) return;
 
-    let total = 0;
+    // Simpan salinan pesanan sebelum proses checkout
+    const pesanan = keranjang.map(item => ({
+        id: item.id,
+        name: item.name,
+        price: Number(item.price),
+        quantity: Number(item.quantity)
+    }));
 
-    keranjang.forEach((item, index) => {
-        const subtotal = Number(item.price) * Number(item.quantity);
+    // Pastikan jumlah pesanan valid
+    const jumlahValid = pesanan.every(item =>
+        item.id &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0
+    );
 
-        total += subtotal;
+    if (!jumlahValid) {
+        alert("Data keranjang tidak valid. Silakan periksa kembali.");
+        return;
+    }
 
-        pesan += `${index + 1}. ${item.name}%0A`;
-        pesan += `   Jumlah: ${item.quantity}%0A`;
-        pesan += `   Harga: ${formatRupiah(subtotal)}%0A%0A`;
-    });
+    // Siapkan tab WhatsApp agar tidak diblokir browser
+    const tabWhatsApp = window.open("about:blank", "_blank");
 
-    pesan += `Total belanja: ${formatRupiah(total)}%0A%0A`;
-    pesan += "Mohon konfirmasi ketersediaan dan pesanan saya. Terima kasih.";
+    if (tabWhatsApp) {
+        tabWhatsApp.opener = null;
+    }
 
-    const url = `https://wa.me/${NOMOR_WHATSAPP}?text=${pesan}`;
+    sedangCheckout = true;
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = "Memproses pesanan...";
 
-    window.open(url, "_blank", "noopener,noreferrer");
+    try {
+        // Kirim permintaan pengurangan stok ke Supabase
+        const { data, error } = await supabaseClient.rpc(
+            "checkout_reduce_stock",
+            {
+                p_items: pesanan.map(item => ({
+                    product_id: item.id,
+                    quantity: item.quantity
+                }))
+            }
+        );
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data || data.success !== true) {
+            throw new Error("Pesanan belum berhasil diproses.");
+        }
+
+        // Buat pesan WhatsApp
+        let pesan = "Halo Warung Noa, saya ingin memesan:\n\n";
+        let total = 0;
+
+        pesanan.forEach((item, index) => {
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+
+            pesan += `${index + 1}. ${item.name}\n`;
+            pesan += `Jumlah: ${item.quantity}\n`;
+            pesan += `Harga: ${formatRupiah(subtotal)}\n\n`;
+        });
+
+        pesan += `Total belanja: ${formatRupiah(total)}\n\n`;
+        pesan += "Mohon konfirmasi pesanan saya. Terima kasih.";
+
+        const urlWhatsApp =
+            `https://wa.me/${NOMOR_WHATSAPP}?text=${encodeURIComponent(pesan)}`;
+
+        // Kosongkan keranjang setelah stok berhasil dikurangi
+        keranjang = [];
+        simpanKeranjang();
+        tampilkanKeranjang();
+
+        // Ambil stok terbaru dari Supabase
+        await ambilProduk();
+
+        // Buka WhatsApp
+        if (tabWhatsApp && !tabWhatsApp.closed) {
+            tabWhatsApp.location.href = urlWhatsApp;
+        } else {
+            window.location.href = urlWhatsApp;
+        }
+
+    } catch (error) {
+        console.error("Checkout gagal:", error);
+
+        if (tabWhatsApp && !tabWhatsApp.closed) {
+            tabWhatsApp.close();
+        }
+
+        alert(
+            "Pesanan belum berhasil diproses.\n\n" +
+            (error.message || "Silakan coba lagi.")
+        );
+
+    } finally {
+        sedangCheckout = false;
+        checkoutButton.textContent = "Checkout via WhatsApp";
+        hitungTotal();
+    }
 });
 
 
